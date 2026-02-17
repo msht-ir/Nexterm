@@ -1,0 +1,22 @@
+NexTerm Connection
+NexTerm DB-1
+Faculty of Science
+Data Source=32.35.83.41;Initial Catalog=msht_NeXOne; User ID=msht_msht_NeXOne; Password=TeRnExm_1400_uSr1;TrustServerCertificate=True;
+
+
+ 
+NexTerm Connection
+NexTerm DB-2
+Faculty of Math
+Data Source=32.35.83.41;Initial Catalog=msht_NeXTwo; User ID=msht_msht_NeXOne; Password=TeRnExm_1400_uSr1;TrustServerCertificate=True;
+
+
+
+ 
+NexTerm Connection
+NexTerm DB-3
+Faculty of Natural Resources
+Data Source=32.35.83.41;Initial Catalog=msht_NeXTres; User ID=msht_msht_NeXOne; Password=TeRnExm_1400_uSr1;TrustServerCertificate=True;
+
+
+

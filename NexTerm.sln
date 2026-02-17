@@ -5,6 +5,8 @@ VisualStudioVersion = 18.3.11505.172 d18.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NexTerm", "NexTerm.csproj", "{0D2128C2-6846-0376-22DF-49A27ED36451}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "NextermSetup", "..\NextermSetup\NextermSetup.vdproj", "{D952EDF3-97C1-635A-180E-1786F7ADEBD7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,17 @@ Global
 		{0D2128C2-6846-0376-22DF-49A27ED36451}.Release|x64.Build.0 = Release|Any CPU
 		{0D2128C2-6846-0376-22DF-49A27ED36451}.Release|x86.ActiveCfg = Release|Any CPU
 		{0D2128C2-6846-0376-22DF-49A27ED36451}.Release|x86.Build.0 = Release|Any CPU
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Debug|Any CPU.ActiveCfg = Debug
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Debug|ARM.ActiveCfg = Debug
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Debug|ARM64.ActiveCfg = Debug
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Debug|x64.ActiveCfg = Debug
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Debug|x86.ActiveCfg = Debug
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Release|Any CPU.ActiveCfg = Release
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Release|Any CPU.Build.0 = Release
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Release|ARM.ActiveCfg = Release
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Release|ARM64.ActiveCfg = Release
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Release|x64.ActiveCfg = Release
+		{D952EDF3-97C1-635A-180E-1786F7ADEBD7}.Release|x86.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
