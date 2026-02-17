@@ -57,17 +57,17 @@ namespace NexTerm
                                 {
                                 case "NexTerm DB-1":
                                         {
-                                        strConnectionCnnString = "Data Source=31.25.91.22;Initial Catalog=msht_Nexterm; User ID=msht_NexTerm; Password=Commodore_64_Ready;TrustServerCertificate=True;";
+                                        strConnectionCnnString = "Data Source=31.25.90.164\\sqlserver2022;Initial Catalog=msht_Nexterm; User ID=msht_NextermDefaultUser; Password=NextermPwd_siliconpower#2733@1975;TrustServerCertificate=True;";
                                         break;
                                         }
                                 case "NexTerm DB-2":
                                         {
-                                        strConnectionCnnString = "Data Source=31.25.91.22;Initial Catalog=msht_NX2; User ID=msht_nx2user; Password=SiliconPower_740;TrustServerCertificate=True;";
+                                        strConnectionCnnString = "Data Source=31.25.90.164\\sqlserver2022;Initial Catalog=msht_NX2; User ID=msht_nx2user; Password=SiliconPower_740;TrustServerCertificate=True;";
                                         break;
                                         }
                                 case "NexTerm DB-3":
                                         {
-                                        strConnectionCnnString = "Data Source=31.25.91.22;Initial Catalog=msht_NX3; User ID=msht_nx3user; Password=nExTeRm_1401_uSr3;TrustServerCertificate=True;";
+                                        strConnectionCnnString = "Data Source=31.25.90.164\\sqlserver2022;Initial Catalog=msht_NX3; User ID=msht_nx3user; Password=nExTeRm_1401_uSr3;TrustServerCertificate=True;";
                                         break;
                                         }
                                 }
