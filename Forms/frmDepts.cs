@@ -1,12 +1,10 @@
-﻿using System;
+﻿using ClosedXML.Excel;
+using Microsoft.VisualBasic;
+using Microsoft.VisualBasic.CompilerServices;
+using System;
 using System.Data;
 using System.Diagnostics;
 using System.Windows.Forms;
-using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Math;
-using Microsoft.VisualBasic;
-using Microsoft.VisualBasic.CompilerServices;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace NexTerm
     {

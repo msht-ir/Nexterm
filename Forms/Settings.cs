@@ -1,9 +1,8 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using Microsoft.VisualBasic.CompilerServices;
+using System;
 using System.Data;
 using System.Windows.Forms;
-using DocumentFormat.OpenXml.Office2010.Excel;
-using Microsoft.VisualBasic;
-using Microsoft.VisualBasic.CompilerServices;
 
 namespace NexTerm
     {
@@ -51,10 +50,10 @@ namespace NexTerm
             if (c != 2)
                 return;
             //
-            string sttng = NxDb.DS.Tables ["tblsettings"].Rows [r] [2].ToString();
+            string sttng = NxDb.DS.Tables ["tblsettings"].Rows [r] [2].ToString ();
             switch (r)
                 {
-                
+
                 case 1: //Default Term ID
                         {
                         My.MyProject.Forms.ChooseTerm.ShowDialog ();
@@ -71,7 +70,7 @@ namespace NexTerm
                         }
                 case 5: //Officer can Class
                         {
-                        if (NxDb.DS.Tables ["tblSettings"].Rows [r] [2].ToString() == "NO")
+                        if (NxDb.DS.Tables ["tblSettings"].Rows [r] [2].ToString () == "NO")
                             {
                             sttng = "YES";
                             NxDb.DS.Tables ["tblSettings"].Rows [r] [2] = sttng;
@@ -88,7 +87,7 @@ namespace NexTerm
                         }
                 case 6: //Officer can Prog
                         {
-                        if (NxDb.DS.Tables ["tblSettings"].Rows [r] [2].ToString() == "NO")
+                        if (NxDb.DS.Tables ["tblSettings"].Rows [r] [2].ToString () == "NO")
                             {
                             sttng = "YES";
                             NxDb.DS.Tables ["tblSettings"].Rows [r] [2] = sttng;
@@ -248,7 +247,7 @@ namespace NexTerm
                                 }
                             break;
                             }
-                    case 2: 
+                    case 2:
                             {
                             //input deputy pass
                             if (Strings.Trim (txtCMD.Text.ToLower ()) == "quit" | Strings.Trim (txtCMD.Text.ToLower ()) == "exit" | Strings.Trim (txtCMD.Text.ToLower ()) == "cancel")
@@ -280,7 +279,7 @@ namespace NexTerm
                                 }
                             break;
                             }
-                    case 4: 
+                    case 4:
                             {
                             //input build info
                             if (Strings.Trim (txtCMD.Text.ToLower ()) == "quit" | Strings.Trim (txtCMD.Text.ToLower ()) == "exit" | Strings.Trim (txtCMD.Text.ToLower ()) == "cancel")
@@ -297,7 +296,7 @@ namespace NexTerm
 
                             break;
                             }
-                    case 5: 
+                    case 5:
                             {
                             //input owner info
                             if (Strings.Trim (txtCMD.Text.ToLower ()) == "quit" | Strings.Trim (txtCMD.Text.ToLower ()) == "exit" | Strings.Trim (txtCMD.Text.ToLower ()) == "cancel")
@@ -394,7 +393,7 @@ namespace NexTerm
                     NxDb.DASS = new Microsoft.Data.SqlClient.SqlDataAdapter ("SELECT ID, SettingsKey, SettingsValue From Settings ORDER BY SettingsKey", CnnSS);
                     NxDb.DASS.Fill (NxDb.DS, "tblSettings");
                     CnnSS.Close ();
-                }
+                    }
                 /*
                  *0 Current Version
                  *1 Default Term ID
@@ -413,7 +412,7 @@ namespace NexTerm
                 //Officer pass
                 User.EducationalOfficerPass = Conversions.ToString (NxDb.DS.Tables ["tblSettings"].Rows [3] [2]);
                 //Log?
-                if (NxDb.DS.Tables ["tblSettings"].Rows [4] [2].ToString().ToUpper() == "YES")
+                if (NxDb.DS.Tables ["tblSettings"].Rows [4] [2].ToString ().ToUpper () == "YES")
                     Setting.WriteLogs = true;
                 else
                     Setting.WriteLogs = false;

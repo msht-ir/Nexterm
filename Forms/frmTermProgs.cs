@@ -1,16 +1,14 @@
-﻿using System;
-using System.Data;
-using System.Drawing;
-using System.Windows.Forms;
-using ClosedXML.Excel;
-using DocumentFormat.OpenXml.ExtendedProperties;
-using DocumentFormat.OpenXml.Math;
+﻿using ClosedXML.Excel;
 using Microsoft.Office.Interop.Word;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
+using System;
+using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
 using Application = System.Windows.Forms.Application;
 namespace NexTerm
-	{
+    {
     public partial class frmTermProgs
         {
         public int cmdLineStatus0 = 0;

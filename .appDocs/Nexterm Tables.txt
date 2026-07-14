@@ -1,0 +1,137 @@
+Nexterm
+
+
+Persons
+ PersonId
+ DepartmentId
+ PersonNickname
+ PersonUsername
+ PersonPassword
+ PersonTags (1:active)
+
+Departments
+ DepartmentId
+ DepartmentName
+ DepartmentTags (1:active)
+
+Users
+ UserId
+ DepartmentId
+ PersonId
+ UserTags (1:active 2:Edit 4:Program 8:SetExamDates 16:Report)
+ 
+EduPrograms
+ ProgramId
+ DepartmentId
+ ProgramName
+ ProgramTags {1:active, 2:BSc, 4:MSc, 8:PhD}
+
+ProgramEntries
+ ProgramEntryId
+ ProgramId
+ YearEntrance
+ StudentCount
+ EntryTags (1:active)
+
+Courses
+ CourseId
+ ProgramId
+ CourseName
+ CourseNumber
+ CourseUnits
+ CourseTags
+
+Terms
+ TermId
+ TermName
+ TermYear
+ ExamsStartDateEn
+ ExamsStartDateFa
+ ExamsFinishDateEn
+ ExamsFinishDateFa
+ TermTags
+
+Rooms
+ RoomId
+ RoomName
+ RoomCapacity
+ RoomTags
+
+TermDepartmentRooms
+ TermDepartmentRoomId
+ DepartmentId
+ TermId
+ RoomId
+ TermDepartmentRoomTags
+
+TermProgs
+ TermProgId
+ TermId
+ EntryId
+ CourseId
+ ProfessorId
+ TechnicianId
+ Capacity
+ ExamDateTimeEn
+ ExamDateTimeFa
+ Groupx
+
+TermProgTiming
+ TermProgTimingId
+ TermProgId
+ SAT 1:8 2:9 4:10 8:11 16:12 32:13 64:14 128:15 256:16 512:17
+ SUN
+ MON
+ TUE
+ WED
+ THR
+ FRI
+ RoomId
+
+Messages
+ MessageId
+ MessageSentDateTimeEn
+ MessageSentDateTimeFa
+ MessageFromId
+ MessageToId
+ MessageString
+ MessageReadDateTimeEn
+ MessageReadDateTimeFa
+ MessageTags
+
+Settings
+ DepartmentId
+ SettingsKey
+ SettingsValue
+
+Professors
+ ProfessorId
+ DepartmentId
+ PersonId
+ 
+ProfessorCourses
+ ProfessorId
+ CourseId
+
+Technicians
+ TechnicianId
+ DepartmentId
+ PersonId
+
+Templates
+ TemplateId
+ ProgramId
+ TemplateName
+ nTerms
+
+TemplateCourses
+ TemplateCourseId
+ TemplateId
+ CourseId
+ TermId
+
+xLog
+ UserId
+ LogDateTime
+ LogString
+

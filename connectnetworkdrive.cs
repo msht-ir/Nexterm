@@ -1,11 +1,11 @@
 ﻿using System.Runtime.InteropServices;
 
 namespace NexTerm
-{
-    internal class ConnectToNetwork
     {
-        public class PinvokeWindowsNetworking
+    internal class ConnectToNetwork
         {
+        public class PinvokeWindowsNetworking
+            {
 
             #region Consts
             private const int RESOURCE_CONNECTED = 0x1;
@@ -54,40 +54,40 @@ namespace NexTerm
             private const int ERROR_OPEN_FILES = 2401;
 
             private struct ErrorClass
-            {
+                {
                 public int num;
                 public string message;
 
-                public ErrorClass(int num, string message)
-                {
+                public ErrorClass (int num, string message)
+                    {
                     this.num = num;
                     this.message = message;
+                    }
                 }
-            }
 
-            private static ErrorClass[] ERROR_LIST = new ErrorClass[] { new ErrorClass(ERROR_ACCESS_DENIED, "Error: Access Denied"), new ErrorClass(ERROR_ALREADY_ASSIGNED, "Error: Already Assigned"), new ErrorClass(ERROR_BAD_DEVICE, "Error: Bad Device"), new ErrorClass(ERROR_BAD_NET_NAME, "Error: Bad Net Name"), new ErrorClass(ERROR_BAD_PROVIDER, "Error: Bad Provider"), new ErrorClass(ERROR_CANCELLED, "Error: Cancelled"), new ErrorClass(ERROR_EXTENDED_ERROR, "Error: Extended Error"), new ErrorClass(ERROR_INVALID_ADDRESS, "Error: Invalid Address"), new ErrorClass(ERROR_INVALID_PARAMETER, "Error: Invalid Parameter"), new ErrorClass(ERROR_INVALID_PASSWORD, "Error: Invalid Password"), new ErrorClass(ERROR_MORE_DATA, "Error: More Data"), new ErrorClass(ERROR_NO_MORE_ITEMS, "Error: No More Items"), new ErrorClass(ERROR_NO_NET_OR_BAD_PATH, "Error: No Net Or Bad Path"), new ErrorClass(ERROR_NO_NETWORK, "Error: No Network"), new ErrorClass(ERROR_BAD_PROFILE, "Error: Bad Profile"), new ErrorClass(ERROR_CANNOT_OPEN_PROFILE, "Error: Cannot Open Profile"), new ErrorClass(ERROR_DEVICE_IN_USE, "Error: Device In Use"), new ErrorClass(ERROR_EXTENDED_ERROR, "Error: Extended Error"), new ErrorClass(ERROR_NOT_CONNECTED, "Error: Not Connected"), new ErrorClass(ERROR_OPEN_FILES, "Error: Open Files") };
+            private static ErrorClass [] ERROR_LIST = new ErrorClass [] { new ErrorClass (ERROR_ACCESS_DENIED, "Error: Access Denied"), new ErrorClass (ERROR_ALREADY_ASSIGNED, "Error: Already Assigned"), new ErrorClass (ERROR_BAD_DEVICE, "Error: Bad Device"), new ErrorClass (ERROR_BAD_NET_NAME, "Error: Bad Net Name"), new ErrorClass (ERROR_BAD_PROVIDER, "Error: Bad Provider"), new ErrorClass (ERROR_CANCELLED, "Error: Cancelled"), new ErrorClass (ERROR_EXTENDED_ERROR, "Error: Extended Error"), new ErrorClass (ERROR_INVALID_ADDRESS, "Error: Invalid Address"), new ErrorClass (ERROR_INVALID_PARAMETER, "Error: Invalid Parameter"), new ErrorClass (ERROR_INVALID_PASSWORD, "Error: Invalid Password"), new ErrorClass (ERROR_MORE_DATA, "Error: More Data"), new ErrorClass (ERROR_NO_MORE_ITEMS, "Error: No More Items"), new ErrorClass (ERROR_NO_NET_OR_BAD_PATH, "Error: No Net Or Bad Path"), new ErrorClass (ERROR_NO_NETWORK, "Error: No Network"), new ErrorClass (ERROR_BAD_PROFILE, "Error: Bad Profile"), new ErrorClass (ERROR_CANNOT_OPEN_PROFILE, "Error: Cannot Open Profile"), new ErrorClass (ERROR_DEVICE_IN_USE, "Error: Device In Use"), new ErrorClass (ERROR_EXTENDED_ERROR, "Error: Extended Error"), new ErrorClass (ERROR_NOT_CONNECTED, "Error: Not Connected"), new ErrorClass (ERROR_OPEN_FILES, "Error: Open Files") };
 
-            private static string getErrorForNumber(int errNum)
-            {
-                foreach (var er in ERROR_LIST)
+            private static string getErrorForNumber (int errNum)
                 {
+                foreach (var er in ERROR_LIST)
+                    {
                     if (er.num == errNum)
                         return er.message;
-                }
+                    }
 
                 return "Error: Unknown, " + errNum;
-            }
+                }
             #endregion
 
-            [DllImport("Mpr.dll")]
-            private static extern int WNetUseConnection(nint hwndOwner, NETRESOURCE lpNetResource, string lpPassword, string lpUserID, int dwFlags, string lpAccessName, string lpBufferSize, string lpResult);
+            [DllImport ("Mpr.dll")]
+            private static extern int WNetUseConnection (nint hwndOwner, NETRESOURCE lpNetResource, string lpPassword, string lpUserID, int dwFlags, string lpAccessName, string lpBufferSize, string lpResult);
 
-            [DllImport("Mpr.dll")]
-            private static extern int WNetCancelConnection2(string lpName, int dwFlags, bool fForce);
+            [DllImport ("Mpr.dll")]
+            private static extern int WNetCancelConnection2 (string lpName, int dwFlags, bool fForce);
 
-            [StructLayout(LayoutKind.Sequential)]
+            [StructLayout (LayoutKind.Sequential)]
             private class NETRESOURCE
-            {
+                {
                 public int dwScope = 0;
                 public int dwType = 0;
                 public int dwDisplayType = 0;
@@ -96,16 +96,16 @@ namespace NexTerm
                 public string lpRemoteName = "";
                 public string lpComment = "";
                 public string lpProvider = "";
-            }
+                }
 
-            public static string connectToRemote(string remoteUNC, string username, string password)
-            {
-                return connectToRemote(remoteUNC, username, password, false);
-            }
+            public static string connectToRemote (string remoteUNC, string username, string password)
+                {
+                return connectToRemote (remoteUNC, username, password, false);
+                }
 
-            public static string connectToRemote(string remoteUNC, string username, string password, bool promptUser)
-            {
-                var nr = new NETRESOURCE();
+            public static string connectToRemote (string remoteUNC, string username, string password, bool promptUser)
+                {
+                var nr = new NETRESOURCE ();
                 nr.dwType = RESOURCETYPE_DISK;
                 nr.lpRemoteName = remoteUNC;
 
@@ -114,26 +114,26 @@ namespace NexTerm
                 int ret;
 
                 if (promptUser)
-                {
-                    ret = WNetUseConnection(nint.Zero, nr, "", "", CONNECT_INTERACTIVE | CONNECT_PROMPT, null, null, null);
-                }
+                    {
+                    ret = WNetUseConnection (nint.Zero, nr, "", "", CONNECT_INTERACTIVE | CONNECT_PROMPT, null, null, null);
+                    }
                 else
-                {
-                    ret = WNetUseConnection(nint.Zero, nr, password, username, 0, null, null, null);
+                    {
+                    ret = WNetUseConnection (nint.Zero, nr, password, username, 0, null, null, null);
+                    }
+
+                if (ret == NO_ERROR)
+                    return null;
+                return getErrorForNumber (ret);
                 }
 
+            public static string disconnectRemote (string remoteUNC)
+                {
+                int ret = WNetCancelConnection2 (remoteUNC, CONNECT_UPDATE_PROFILE, false);
                 if (ret == NO_ERROR)
                     return null;
-                return getErrorForNumber(ret);
-            }
-
-            public static string disconnectRemote(string remoteUNC)
-            {
-                int ret = WNetCancelConnection2(remoteUNC, CONNECT_UPDATE_PROFILE, false);
-                if (ret == NO_ERROR)
-                    return null;
-                return getErrorForNumber(ret);
+                return getErrorForNumber (ret);
+                }
             }
         }
     }
-}

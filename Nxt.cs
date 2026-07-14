@@ -1,13 +1,9 @@
-﻿using System;
-using System.Data;
-using Microsoft.Data.SqlClient;
-using System.Windows.Forms;
-using DocumentFormat.OpenXml.Spreadsheet;
+﻿using Microsoft.Data.SqlClient;
 using Microsoft.VisualBasic;
-using Microsoft.VisualBasic.CompilerServices;
-using Word = Microsoft.Office.Interop.Word;
+using System;
+using System.Data;
 using System.Management;
-using DocumentFormat.OpenXml.Presentation;
+using System.Windows.Forms;
 namespace NexTerm
     {
     internal class Course
@@ -44,7 +40,7 @@ namespace NexTerm
     internal class NxDb
         {
         public static string DriveSerialNumber = "-";
-        public static string BuildInfo = "nexterm build 14031218";
+        public static string BuildInfo = "nexterm build 14050423";
         public static string CurrentVersion = "";                      // version of db on server (show in frmInfo)
         public static string Server2Connect = "";
         public static string DbBackEnd = "";                           // (read from cnn file) Path of Backend file on local or server 
@@ -433,10 +429,7 @@ namespace NexTerm
         public static int Retval1;
         public static int Retval2;
 
-        /*
-         * [STAThread] : 
-         * Using this line is important when working with FileDialogs in a Project!
-         */
+        // [STAThread] : Using this line is important when working with FileDialogs in a Project!
         [STAThread]
         public static void Main ()
             {
@@ -584,7 +577,7 @@ namespace NexTerm
         public static string AppOwner = NxDb.BuildInfo + " -  database: " + NxDb.DbBackEnd;
         public static string Style = "<style>table, th,td {border: 1px solid;} .button {border: none;color: black;padding: 5px 20px;Text-align: center;Text-decoration: none;display: inline-block;font-family:Tahoma;Font-Size: 12px;margin: 10px 5px;cursor: pointer;}.button1 {background-Color: lightsilver; border-radius: 4px;}.button2 {background-Color: lightgreen; border-radius: 4px;}.button3 {background-Color: salmon; border-radius: 4px;}</style>" +
          "<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\" integrity=\"sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3\" crossorigin=\"anonymous\">\r\n";
-        public static string StyleSinBg = "<style>table, th,td {border: 1px solid;} .button {border: none;color: black;padding: 5px 20px;Text-align: center;Text-decoration: none;display: inline-block;font-family:Tahoma;Font-Size: 12px;margin: 10px 5px;cursor: pointer;}.button1 {background-Color: lightsilver; border-radius: 4px;}.button2 {background-Color: lightgreen; border-radius: 4px;}.button3 {background-Color: salmon; border-radius: 4px;}</style>"+
+        public static string StyleSinBg = "<style>table, th,td {border: 1px solid;} .button {border: none;color: black;padding: 5px 20px;Text-align: center;Text-decoration: none;display: inline-block;font-family:Tahoma;Font-Size: 12px;margin: 10px 5px;cursor: pointer;}.button1 {background-Color: lightsilver; border-radius: 4px;}.button2 {background-Color: lightgreen; border-radius: 4px;}.button3 {background-Color: salmon; border-radius: 4px;}</style>" +
         "<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\" integrity=\"sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3\" crossorigin=\"anonymous\">\r\n";
         public static string Footerx = "<center style='font-family:tahoma; font-size:10px;'><a href=\"https://msht.ir/app_nexterm/NexTerm_00.html\">NexTerm</a> Desktop App <a href=\"http://msht.ir\">[ www.msht.ir ]</a> , Faculty of Science, <a href=\"https://sku.ac.ir\">SKU</a>. Developer: <a href=\"https://sku.ac.ir/en/DepartmentGroup/ProfessorForm.aspx?ID=143\">Dr. Majid Sharifi-Tehrani</a> (1400-1404 / 2021-2025)";
         public static string Footer = "<p style='font-family:tahoma; font-size:10px; text-align: center'>" + Footerx + "<hr> <button class=\"button button1\" onclick=\"location.href='https://msht.ir/app_nexterm/NexTerm_00.html';\">راهنماي نکسترم</button> <button class=\"button button1\" onclick=\"location.href='http://msht.ir';\">وبسايت</button> <button class=\"button button1\" onclick=\"location.href='https://sku.ac.ir/en/DepartmentGroup/ProfessorForm.aspx?ID=143';\">درباره نويسنده برنامه</button>  <button class=\"button button3\" onclick=\"window.opener=null; window.close(); return false;\">بستن پنجره</button> <hr></p></center>";
